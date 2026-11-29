@@ -1,0 +1,3 @@
+# Copy to .dev.vars (never committed).
+# This is Google's public TEST secret, for local work only. Replace it with the real one before deploying.
+RECAPTCHA_SECRET=6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe
