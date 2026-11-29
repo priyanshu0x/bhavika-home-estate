@@ -5,11 +5,7 @@ const SITE = "https://bhavikahomeestate.com";
 const valid = {
 	name: "Asha Rao",
 	phone: "+91 98765 43210",
-	email: "asha@example.com",
-	interest: "Buy",
-	propertyType: "Residential",
-	area: "Rewari",
-	message: "Looking for a 200 sq yd plot.",
+	inquiry: "Looking for a 200 sq yd plot.\nNear Sector 22.",
 	website: "",
 	token: "good-token",
 };
@@ -78,10 +74,10 @@ describe("request checks", () => {
 		expect((await post("a=b", { "content-type": "text/plain" })).status).toBe(415);
 	});
 	it("rejects a body over 10 KB", async () => {
-		expect((await post({ ...valid, message: "x".repeat(11000) })).status).toBe(413);
+		expect((await post({ ...valid, inquiry: "x".repeat(11000) })).status).toBe(413);
 	});
 	it("measures the body limit in bytes", async () => {
-		expect((await post({ ...valid, message: "अ".repeat(4000) })).status).toBe(413);
+		expect((await post({ ...valid, inquiry: "अ".repeat(4000) })).status).toBe(413);
 	});
 	it.each(["{oops", "null", "[]", '"x"'])("rejects body %s", async (b) => {
 		expect((await post(b)).status).toBe(400);
@@ -111,21 +107,14 @@ describe("fields", () => {
 		["name", "x".repeat(101)],
 		["phone", "12"],
 		["phone", "call me maybe"],
-		["email", "nope"],
-		["interest", "Rent"],
-		["propertyType", "Castle"],
-		["area", "x".repeat(101)],
-		["message", "x".repeat(2001)],
+		["inquiry", "x".repeat(2001)],
+		["inquiry", 7],
+		["inquiry", "  "],
 	])("rejects %s = %s", async (field, value) => {
 		const r = await post({ ...valid, [field]: value });
 		expect(r.status).toBe(400);
 		expect(((await r.json()) as any).field).toBe(field);
 		expect(googleCalls).toHaveLength(0);
-	});
-	it("allows optional fields to be empty", async () => {
-		const r = await post({ ...valid, email: "", propertyType: "", area: "", message: "" });
-		expect(r.status).toBe(200);
-		expect(sent[0].replyTo).toBeUndefined();
 	});
 });
 
@@ -165,7 +154,7 @@ describe("captcha", () => {
 });
 
 describe("email", () => {
-	it("sends the enquiry with reply-to", async () => {
+	it("sends the enquiry", async () => {
 		const r = await post();
 		expect(r.status).toBe(200);
 		expect(await r.json()).toEqual({ ok: true });
@@ -173,35 +162,29 @@ describe("email", () => {
 		const m = sent[0];
 		expect(m.to).toBe("bhavikahomestate@gmail.com");
 		expect(m.from.email).toBe("enquiry@bhavikahomeestate.com");
-		expect(m.replyTo).toBe("asha@example.com");
-		for (const v of [
-			valid.name,
-			valid.phone,
-			valid.email,
-			"Buy",
-			"Residential",
-			"Rewari",
-			valid.message,
-		])
-			expect(m.text).toContain(v);
+		for (const v of [valid.name, valid.phone, valid.inquiry]) expect(m.text).toContain(v);
 	});
 	it("strips line breaks from the name and subject", async () => {
 		await post({ ...valid, name: "Asha\r\nBcc: x@evil.example" });
 		expect(sent[0].subject).not.toMatch(/[\r\n]/);
 		expect(sent[0].text).toContain("Asha Bcc: x@evil.example");
 	});
+	it("puts the name in the subject", async () => {
+		await post();
+		expect(sent[0].subject).toBe("Website enquiry from Asha Rao");
+	});
 	it("escapes HTML", async () => {
-		await post({ ...valid, message: `<img src=x onerror="a()"> & 'q'` });
+		await post({ ...valid, inquiry: `<img src=x onerror="a()"> & 'q'` });
 		expect(sent[0].html).not.toContain("<img");
 		expect(sent[0].html).toContain("&lt;img src=x onerror=&quot;a()&quot;&gt; &amp; &#39;q&#39;");
 	});
 	it("returns 502 and logs no customer data when sending fails", async () => {
 		env.EMAIL.send = async () => {
-			throw Object.assign(new Error("boom asha@example.com"), { code: "E_DAILY_LIMIT_EXCEEDED" });
+			throw Object.assign(new Error("boom Asha Rao"), { code: "E_DAILY_LIMIT_EXCEEDED" });
 		};
 		expect((await post()).status).toBe(502);
 		const log = JSON.stringify(logged);
 		expect(log).toContain("E_DAILY_LIMIT_EXCEEDED");
-		expect(log).not.toContain("asha@example.com");
+		expect(log).not.toContain("Asha Rao");
 	});
 });

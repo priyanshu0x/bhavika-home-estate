@@ -1,13 +1,8 @@
 const TO = "bhavikahomestate@gmail.com";
 const FROM = { email: "enquiry@bhavikahomeestate.com", name: "Bhavika Home Estate website" };
 const MAX_BYTES = 10 * 1024;
-const INTERESTS = ["Buy", "Sell", "Consultation", "Investment advice", "Portfolio management"];
-const PROPERTY_TYPES = ["", "Residential", "Commercial", "Industrial", "Agricultural"];
 
-type Enquiry = Record<
-	"name" | "phone" | "email" | "interest" | "propertyType" | "area" | "message",
-	string
->;
+type Enquiry = Record<"name" | "phone" | "inquiry", string>;
 
 const fail = (status: number, error: string, extra: object = {}, headers?: HeadersInit) =>
 	Response.json({ ok: false, error, ...extra }, { status, headers });
@@ -32,20 +27,16 @@ function parse(body: Record<string, unknown>): Enquiry | { field: string; error:
 			"Enter a valid phone number.",
 		],
 		[
-			"email",
-			(v) => v === "" || (v.length <= 254 && /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(v)),
-			"Check the email address, or leave it empty.",
+			"inquiry",
+			(v) => v.length >= 2 && v.length <= 2000,
+			"Tell us what you are looking for, in up to 2,000 characters.",
 		],
-		["interest", (v) => INTERESTS.includes(v), "Choose what you need help with."],
-		["propertyType", (v) => PROPERTY_TYPES.includes(v), "Choose a property type from the list."],
-		["area", (v) => v.length <= 100, "Keep the area under 100 characters."],
-		["message", (v) => v.length <= 2000, "Keep the message under 2,000 characters."],
 	];
 	const out = {} as Enquiry;
 	for (const [field, ok, error] of rules) {
 		const raw = body[field] ?? "";
 		if (typeof raw !== "string") return { field, error };
-		const value = field === "message" ? raw.trim() : oneLine(raw);
+		const value = field === "inquiry" ? raw.trim() : oneLine(raw);
 		if (!ok(value)) return { field, error };
 		out[field] = value;
 	}
@@ -88,17 +79,12 @@ async function sendEnquiry(q: Enquiry, env: Env): Promise<void> {
 	const rows = [
 		["Name", q.name],
 		["Phone", q.phone],
-		["Email", q.email],
-		["Looking to", q.interest],
-		["Property type", q.propertyType],
-		["Area", q.area],
-		["Message", q.message],
-	].map(([k, v]) => [k, v || "Not given"]);
+		["Inquiry", q.inquiry],
+	];
 	await env.EMAIL.send({
 		to: TO,
 		from: FROM,
-		...(q.email ? { replyTo: q.email } : {}),
-		subject: `Website enquiry: ${q.interest}, ${q.name}`,
+		subject: `Website enquiry from ${q.name}`,
 		text: rows.map(([k, v]) => `${k}: ${v}`).join("\n"),
 		html: `<table cellpadding="8" style="font:15px/1.5 Arial,sans-serif;border-collapse:collapse">${rows
 			.map(
