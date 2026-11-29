@@ -49,6 +49,7 @@ svg{display:block}
 .top nav{display:flex;gap:1.75rem}
 .top nav a{text-decoration:none;padding:.5rem 0}
 .top nav a:hover{text-decoration:underline}
+.burger{display:none}
 .hero{position:relative;overflow:hidden;padding-top:clamp(2.5rem,6vw,5rem)}
 .hero p{max-width:36rem;margin:1.4rem 0 2rem;font-size:1.2rem;color:var(--soft)}
 .acts{display:flex;flex-wrap:wrap;gap:.75rem}
@@ -132,7 +133,15 @@ footer a{display:inline-block;padding:.2rem 0}
 .sun path{clip-path:inset(100% 0 0 0);animation:rise 1.4s .15s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes rise{to{clip-path:inset(0)}}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media (max-width:60rem){.top nav{display:none}.split{grid-template-columns:1fr}.hero p{max-width:21rem}.sun{width:42vw}}
+@media (max-width:60rem){.burger:not([hidden]){display:grid;place-items:center;flex:none;width:3rem;height:3rem;margin-right:-.6rem;padding:0;border:0;background:none;color:var(--ink);cursor:pointer}
+.burger path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.burger .cross,.open .burger .bars{display:none}
+.open .burger .cross{display:inline}
+.top nav{display:none}
+.top.open nav{display:block;position:absolute;top:100%;left:0;right:0;padding:.5rem var(--pad) 1rem;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-height:calc(100vh - 4.5rem);overflow:auto}
+.top.open nav a{display:block;padding:.9rem 0;font-size:1.15rem}
+.top.open nav a+a{border-top:1px solid var(--line)}
+.split{grid-template-columns:1fr}.hero p{max-width:21rem}.sun{width:42vw}}
 @media (max-width:44rem){
 .top .btn{display:none}
 .brand svg{width:4rem}
@@ -155,9 +164,25 @@ footer{padding-bottom:6rem}
 <a class="brand" href="#main" aria-label="Bhavika Home Estate, back to top">
 <svg viewBox="30 25 1125 595" aria-hidden="true"><path d="M450 500A255 255 0 1 1 734 500A228 228 0 1 0 450 500Z"/><path d="M40 612 435 572 590 305 748 572 1145 612H712L590 398 470 612Z"/><path d="M555 497h33v31h-33zM597 497h31v31h-31zM555 537h33v31h-33zM597 537h31v31h-31z"/></svg>
 <span class="word">BHAVIKA<small>HOME ESTATE</small></span></a>
-<nav aria-label="Main"><a href="#properties">Properties</a><a href="#services">Services</a><a href="/blog/">Blogs</a><a href="#about">About</a><a href="#enquire">Contact</a></nav>
+<nav id="menu" aria-label="Main"><a href="#properties">Properties</a><a href="#services">Services</a><a href="/blog/">Blogs</a><a href="#about">About</a><a href="#enquire">Contact</a></nav>
 <a class="btn" href="tel:+919729861211">Call 97298 61211</a>
-</div></header>
+<button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu" hidden><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="cross" d="M5 5l14 14M19 5 5 19"/></svg></button>
+</div>
+<script>
+(function () {
+  var top = document.querySelector(".top"), button = top.querySelector(".burger");
+  function set(open) {
+    top.classList.toggle("open", open);
+    button.setAttribute("aria-expanded", open);
+    button.setAttribute("aria-label", open ? "Close menu" : "Menu");
+  }
+  button.hidden = false;
+  button.addEventListener("click", function () { set(!top.classList.contains("open")); });
+  top.querySelector("nav").addEventListener("click", function (e) { if (e.target.closest("a")) set(false); });
+  document.addEventListener("click", function (e) { if (!top.contains(e.target)) set(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && top.classList.contains("open")) { set(false); button.focus(); } });
+})();
+</script></header>
 
 <main id="main">
 <div class="hero">

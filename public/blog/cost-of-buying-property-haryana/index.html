@@ -43,6 +43,7 @@ svg{display:block}
 .top nav{display:flex;gap:1.75rem}
 .top nav a{text-decoration:none;padding:.5rem 0}
 .top nav a:hover{text-decoration:underline}
+.burger{display:none}
 .hero{position:relative;overflow:hidden;padding-top:clamp(2.5rem,6vw,5rem)}
 .hero p{max-width:36rem;margin:1.4rem 0 2rem;font-size:1.2rem;color:var(--soft)}
 .acts{display:flex;flex-wrap:wrap;gap:.75rem}
@@ -126,7 +127,15 @@ footer a{display:inline-block;padding:.2rem 0}
 .sun path{clip-path:inset(100% 0 0 0);animation:rise 1.4s .15s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes rise{to{clip-path:inset(0)}}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media (max-width:60rem){.top nav{display:none}.split{grid-template-columns:1fr}.hero p{max-width:21rem}.sun{width:42vw}}
+@media (max-width:60rem){.burger:not([hidden]){display:grid;place-items:center;flex:none;width:3rem;height:3rem;margin-right:-.6rem;padding:0;border:0;background:none;color:var(--ink);cursor:pointer}
+.burger path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.burger .cross,.open .burger .bars{display:none}
+.open .burger .cross{display:inline}
+.top nav{display:none}
+.top.open nav{display:block;position:absolute;top:100%;left:0;right:0;padding:.5rem var(--pad) 1rem;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-height:calc(100vh - 4.5rem);overflow:auto}
+.top.open nav a{display:block;padding:.9rem 0;font-size:1.15rem}
+.top.open nav a+a{border-top:1px solid var(--line)}
+.split{grid-template-columns:1fr}.hero p{max-width:21rem}.sun{width:42vw}}
 @media (max-width:44rem){
 .top .btn{display:none}
 .brand svg{width:4rem}
@@ -191,11 +200,26 @@ footer{padding-bottom:6rem}
 <a class="brand" href="/" aria-label="Bhavika Home Estate, back to top">
 <svg viewBox="30 25 1125 595" aria-hidden="true"><path d="M450 500A255 255 0 1 1 734 500A228 228 0 1 0 450 500Z"/><path d="M40 612 435 572 590 305 748 572 1145 612H712L590 398 470 612Z"/><path d="M555 497h33v31h-33zM597 497h31v31h-31zM555 537h33v31h-33zM597 537h31v31h-31z"/></svg>
 <span class="word">BHAVIKA<small>HOME ESTATE</small></span></a>
-<nav aria-label="Main"><a href="/#properties">Properties</a><a href="/#services">Services</a><a href="/blog/">Blogs</a><a href="/#about">About</a><a href="/#enquire">Contact</a></nav>
+<nav id="menu" aria-label="Main"><a href="/#properties">Properties</a><a href="/#services">Services</a><a href="/blog/">Blogs</a><a href="/#about">About</a><a href="/#enquire">Contact</a></nav>
 <a class="btn" href="tel:+919729861211">Call 97298 61211</a>
-</div></header>
+<button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu" hidden><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="cross" d="M5 5l14 14M19 5 5 19"/></svg></button>
+</div>
+<script>
+(function () {
+  var top = document.querySelector(".top"), button = top.querySelector(".burger");
+  function set(open) {
+    top.classList.toggle("open", open);
+    button.setAttribute("aria-expanded", open);
+    button.setAttribute("aria-label", open ? "Close menu" : "Menu");
+  }
+  button.hidden = false;
+  button.addEventListener("click", function () { set(!top.classList.contains("open")); });
+  top.querySelector("nav").addEventListener("click", function (e) { if (e.target.closest("a")) set(false); });
+  document.addEventListener("click", function (e) { if (!top.contains(e.target)) set(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && top.classList.contains("open")) { set(false); button.focus(); } });
+})();
+</script></header>
 <main id="main"><article class="wrap post"><p class="crumb"><a href="/blog/">All blogs</a></p><h1>The full cost of buying property in Haryana</h1><p class="intro">The price on the brochure is the first number, not the last. Budget for these before you agree to anything.</p><p class="meta">Bhavika Home Estate, 29 November 2026, 2 min read</p><img class="hero-img" src="/img/a-costs.webp" width="1200" height="675" alt="House keys held above small model houses"><div class="cols"><div class="text"><h2 id="stamp-duty">Stamp duty</h2><p>Stamp duty is paid to the state when the deed is registered. Commonly quoted 2026 rates in Haryana are below. Within municipal limits they are higher than outside.</p><ul><li>Municipal areas: 7 percent for men, 5 percent for women, 6 percent for joint ownership</li><li>Rural areas: 5 percent for men, 3 percent for women, 4 percent for joint ownership</li></ul><p>It is worked out on the agreed price or the collector rate, whichever is higher. Look up the collector rate for the exact location and confirm the current percentage with the registration office before you budget.</p><h2 id="registration-fee">Registration fee</h2><p>A separate fee is charged to register the deed. It follows a slab based on the property's value, so it does not rise evenly with the price. Check the current slab when you book your appointment.</p><h2 id="tax-you-deduct-from-the-seller">Tax you deduct from the seller</h2><p>If the price or stamp duty value is ₹50 lakh or more and the seller is resident in India, the buyer deducts 1 percent tax and deposits it with the Income Tax Department. Where several people buy together, the total value counts.</p><p>Different rules apply when the seller is a non-resident. Speak to a chartered accountant before the first payment, because the duty to deduct is yours.</p><h2 id="costs-that-are-easy-to-forget">Costs that are easy to forget</h2><ul><li>Lawyer's title search and drafting</li><li>Bank processing, valuation and legal charges on a loan</li><li>Brokerage, agreed in writing at the start</li><li>Parking, club, power back-up and preferred-location charges in a new project</li><li>Maintenance deposit and transfer fees</li><li>GST on an under-construction home, where it applies</li></ul><h2 id="make-one-sheet">Make one sheet</h2><p>Write down the price, every charge above, and when each one is due. Ask the seller or builder to confirm it by email. A home that fits your budget at the booking stage should still fit on the day you register.</p><p class="meta" style="margin-top:2.5rem">This is general information, not legal or tax advice. Rules and rates change, so confirm them with the authority or a professional before you act.</p></div><aside class="side"><nav aria-label="In this article"><h2>In this article</h2><ol><li><a href="#stamp-duty">Stamp duty</a></li><li><a href="#registration-fee">Registration fee</a></li><li><a href="#tax-you-deduct-from-the-seller">Tax you deduct from the seller</a></li><li><a href="#costs-that-are-easy-to-forget">Costs that are easy to forget</a></li><li><a href="#make-one-sheet">Make one sheet</a></li></ol></nav><div class="ask"><h2>Have a property in mind?</h2><p>Talk to our Rewari office before you decide.</p><a class="btn main" href="/#enquire">Send an enquiry</a><a class="btn" href="tel:+919729861211">Call 97298 61211</a></div></aside></div></article><section><div class="wrap"><h2 style="margin-bottom:2rem">Read next</h2><div class="grid"><article class="card"><a href="/blog/agricultural-land-haryana-change-of-land-use/" tabindex="-1" aria-hidden="true"><img src="/img/a-farmland.webp" width="1200" height="675" loading="lazy" alt=""></a><h3><a href="/blog/agricultural-land-haryana-change-of-land-use/">Agricultural land: what you can and cannot do with it</a></h3><p>Farmland near a growing town is tempting. Its value depends on records, access and the use the law allows.</p><p class="meta">29 November 2026, 2 min read</p></article><article class="card"><a href="/blog/how-to-choose-a-shop-or-commercial-space/" tabindex="-1" aria-hidden="true"><img src="/img/a-shops.webp" width="1200" height="675" loading="lazy" alt=""></a><h3><a href="/blog/how-to-choose-a-shop-or-commercial-space/">How to choose a shop or commercial space</a></h3><p>A shop earns from the people who pass it. Judge the footfall and the paperwork with the same care.</p><p class="meta">29 November 2026, 2 min read</p></article><article class="card"><a href="/blog/industrial-property-what-to-check/" tabindex="-1" aria-hidden="true"><img src="/img/a-industrial.webp" width="1200" height="675" loading="lazy" alt=""></a><h3><a href="/blog/industrial-property-what-to-check/">Industrial sheds and warehouses: what to check</a></h3><p>For a factory or warehouse, the wrong road or power load can cost more than the land.</p><p class="meta">29 November 2026, 2 min read</p></article></div></div></section></main>
 <footer><div class="wrap"><p>Bhavika Home Estate, Rewari, Haryana</p><p>Privacy: enquiry details are emailed to our office and used only to respond to you. The form uses Google reCAPTCHA, covered by Google’s <a href="https://policies.google.com/privacy">privacy policy</a> and <a href="https://policies.google.com/terms">terms</a>.</p><p>Rewari photo: <a href="https://commons.wikimedia.org/wiki/File:Historic_%27Delhie_Gate%27_at_Rewari.JPG" rel="noopener">Delhi Gate</a> by Sudhirkbhargava, cropped and colour-adjusted, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a>. Other city photos: Unsplash.</p></div></footer>
-<div class="bar"><a class="btn" href="tel:+919729861211">Call</a><a class="btn main" href="https://wa.me/919729861211" rel="noopener">WhatsApp</a></div>
 </body>
 </html>
