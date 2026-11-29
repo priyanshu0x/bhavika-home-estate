@@ -1,11 +1,60 @@
 // Builds public/blog/ from the articles below, reusing the header, footer and styles of public/index.html.
 // Run: npm run blog
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { esc, page } from "./site.mjs";
 
 const DATE = { iso: "2026-11-29", text: "29 November 2026" };
 
 // body: [heading, ...paragraphs]. A paragraph that is an array becomes a list.
 const articles = [
+	{
+		slug: "why-rewari-real-estate",
+		posters: ["insight-rewari"],
+		img: "a-rewari",
+		alt: "Artist's impression of towers beside NH-71 in Sector 22, Rewari",
+		title: "Why buyers are looking at Rewari",
+		intro: "Highways, industry and a planned rapid rail corridor are bringing attention to Rewari. Here is what is driving it, and what to check.",
+		body: [
+			["Where Rewari sits", "Rewari is in the National Capital Region, on the road and rail routes between Gurgaon, Narnaul and Rajasthan. NH-48 (the old NH-8), NH-11 and NH-352, still widely called NH-71, all serve the area.", "Many newer sectors, including 22, 33 and 34, lie close to the highway junctions on the Narnaul bypass side."],
+			["Work brings housing demand", "IMT Bawal and Dharuhera are established industrial areas. Factories, warehouses and logistics firms need staff, and staff need homes, shops and schools. Plans for more industrial and logistics space would add to this if they are built."],
+			["What is planned", ["A rapid rail (RRTS) corridor from Delhi towards Alwar, with stations proposed in the Rewari area", "A greenfield expressway between Delhi and Jaipur", "Further industrial and warehousing zones"], "Planned is not the same as built. Routes and dates change, so check the current status with the authority before you pay a premium for it."],
+			["What you can buy", "Licensed plotted colonies, including DDJAY plots, are common in the newer sectors. There are also high-street shops, affordable group housing, industrial plots in Bawal and farmland around the city."],
+			["Our view: the next Gurgaon", "We see Rewari as the next growth hotspot in NCR and on the path to becoming the next Gurgaon over the next five to ten years. Industry, logistics, the proposed RRTS and new highways are the reasons.", "This is the view of Bhavika Home Estate, not an official statistic or a promise. Returns are not guaranteed and prices can fall."],
+			["Buy with care", "We believe in Rewari, and we still tell clients the same thing: prices can fall as well as rise. Choose a RERA-registered project, check access and services on the ground, and buy what you can afford to hold."],
+		],
+	},
+	{
+		slug: "why-invest-in-residential-plots",
+		posters: ["insight-plots"],
+		img: "a-resplots",
+		alt: "Row of new houses beside open land",
+		title: "Why invest in residential plots",
+		intro: "A plot gives you land, freedom to build and low upkeep. It also needs patience. Here are both sides.",
+		body: [
+			["Land does not wear out", "A building ages and needs repair. Land does not. In a good location the supply of plots is limited, and that scarcity is what buyers hope will support the price over time."],
+			["Freedom to build", "You decide when to build, how to build and how to use the house, within the approved rules. You can live in it, rent it, or keep the land until you are ready."],
+			["Low holding cost", "There is no lift, no clubhouse and no repainting to pay for on an empty plot. Budget for maintenance in a gated colony, local taxes and keeping the boundary safe."],
+			["Our view on growth", "Our figure for long-term growth in residential plots is 12–18% CAGR, and 14–18% over the next three to five years for plots in Tier-II cities like Rewari.", "This is the view of Bhavika Home Estate, not an official statistic or a promise. Returns are not guaranteed and prices can fall."],
+			["What can go wrong", ["An empty plot earns no rent", "Selling can take time", "An unapproved colony can block registration, loans and electricity", "Prices move in cycles and no return is guaranteed"]],
+			["Choose well", "Prefer a licensed and RERA-registered project. Match the plot number to the approved layout, confirm the facing and road width, and check water, sewer and power at the site."],
+		],
+	},
+	{
+		slug: "real-estate-in-your-portfolio",
+		posters: ["insight-growth", "insight-real-estate", "insight-asset-class"],
+		img: "a-portfolio",
+		alt: "Handshake over a model house and keys",
+		title: "Where property fits in your savings",
+		intro: "Property can balance a portfolio of deposits, gold and shares. How much to hold depends on your needs, not on a slogan.",
+		body: [
+			["What property does well", ["It is a tangible asset you can use", "Rent can give a regular income", "Over long periods, prices and rents often move with inflation", "It does not swing from day to day like shares"]],
+			["Our view on returns", "Our figure for Indian real estate is 12–18% CAGR over the long term. In our outlook for the next three to five years we put gold at 8–10%, fixed deposits at 7–9%, equity at 6–8%, commercial property at 10–12% and Tier-II residential plots at 14–18%.", "Our poster also suggests 40–50% of a wealthy portfolio in real estate, 20–30% in equity, and 10–20% each in gold and in cash or deposits. This is the view of Bhavika Home Estate, not an official statistic or a promise. Returns are not guaranteed and prices can fall."],
+			["What it does badly", "Property is slow to sell, costly to buy and hard to split. One home can hold most of a family's money in a single place, which is a risk of its own."],
+			["Decide your share", "There is no single right percentage. Keep an emergency fund first. Then count your home loan, other debts, income and the years you can wait. A financial adviser can help you set a limit."],
+			["Plot, flat, shop or land", "A plot suits patience and a future home. A flat suits use or rent. A shop suits income and needs more study. Farmland needs the closest look at records and access."],
+			["Review it", "Look at your property every year: rent, tax, upkeep and what similar places have sold for. Our portfolio management service helps clients keep this record and decide what to hold or sell."],
+		],
+	},
 	{
 		slug: "documents-to-check-before-buying-property-haryana",
 		img: "a-documents",
@@ -92,98 +141,8 @@ const articles = [
 	},
 ];
 
-const mannat = [
-	["things-to-check-before-buying-a-property-in-gurgaon-2026-buyers-guide", "Things to Check Before Buying a Property in Gurgaon (2026 Buyer’s Guide)", "April 1, 2026", "b-1"],
-	["sobha-crescent-63a", "Best Investment Opportunities in Sobha Crescent 63A", "July 19, 2026", "b-2"],
-	["benefits-of-investing-in-plots", "Benefits of Investing in Plots: A Complete Guide for Smart Real Estate Investors", "July 19, 2026", "b-3"],
-	["commercial-projects-in-noida-expressway", "Upcoming Commercial Projects in Noida Expressway", "September 18, 2025", "b-4"],
-	["list-of-top-10-builders-in-gurgaon", "List of Top 10 Builders in Gurgaon", "September 16, 2025", "b-6"],
-	["noida-greater-noida-expressway-projects-upcoming", "Upcoming Real Estate Projects on Noida-Greater Noida Expressway", "September 8, 2025", "b-7"],
-];
-
-const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const words = (a) => [a.intro, ...a.body.flat(2)].join(" ").split(/\s+/).length;
 const minutes = (a) => `${Math.max(2, Math.round(words(a) / 200))} min read`;
-
-const home = readFileSync("public/index.html", "utf8");
-const between = (a, b) => home.slice(home.indexOf(a), home.indexOf(b, home.indexOf(a)) + b.length);
-const css = between("<style>", "</style>").slice(7, -8);
-const icon = home.match(/<link rel="icon".*?>/)[0];
-const header = between("<header", "</header>").replaceAll('href="#main"', 'href="/"').replaceAll('href="#', 'href="/#');
-const footer = between("<footer>", "</footer>");
-const bar = home.slice(home.indexOf('<div class="bar">'), home.indexOf("<script>\n(function"));
-
-const extra = `
-.blog-top{padding-block:clamp(2.5rem,6vw,4.5rem)}
-.blog-top h1{font-size:clamp(2.4rem,5vw,3.8rem)}
-.blog-top .lead{margin-bottom:0}
-.meta{color:var(--soft);font-size:.95rem}
-.feat{display:grid;grid-template-columns:7fr 5fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center;margin-bottom:clamp(3rem,6vw,5rem)}
-.feat img,.card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;border-bottom:5px solid var(--gold)}
-.feat h2 a,.card h3 a{text-decoration:none}
-.feat h2 a:hover,.card h3 a:hover{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px}
-.feat p{margin-top:.9rem}
-.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(2rem,4vw,3.2rem) 2rem}
-.card{grid-column:span 2}
-.card.wide{grid-column:span 3}
-.card h3{font:400 1.5rem/1.25 Marcellus,Georgia,serif;margin:1rem 0 .5rem}
-.card p+p{margin-top:.5rem}
-.sister{background:var(--mist)}
-.sister .card h3{font-size:1.25rem}
-.sister .card img{border:0}
-.crumb{margin-bottom:1.4rem}
-.post{padding-top:clamp(2rem,5vw,3.5rem)}
-.post h1{font-size:clamp(2.2rem,5vw,3.8rem);max-width:20ch;margin-bottom:1rem}
-.post .intro{font-size:1.25rem;max-width:44rem;margin-bottom:1rem}
-.hero-img{width:100%;height:auto;max-height:32rem;object-fit:cover;display:block;border-bottom:5px solid var(--gold);margin:2rem 0 clamp(2rem,5vw,3.5rem)}
-.cols{display:grid;grid-template-columns:minmax(0,44rem) minmax(0,20rem);gap:clamp(2rem,6vw,5rem);justify-content:space-between}
-.text{font-size:1.125rem;line-height:1.7}
-.text h2{font-size:1.75rem;margin:2.4rem 0 .8rem;scroll-margin-top:6rem}
-.text h2:first-child{margin-top:0}
-.text p+p,.text p+ul,.text ul+p{margin-top:1rem}
-.text ul{list-style:disc;padding-left:1.3rem}
-.text li+li{margin-top:.35rem}
-.text li::marker{color:#a67c00}
-.side{align-self:start;position:sticky;top:6.5rem}
-.side h2{font-size:1.4rem;margin-bottom:.6rem}
-.side ol{margin:0 0 2rem;padding-left:1.2rem}
-.side li+li{margin-top:.3rem}
-.ask{background:var(--ink);color:#fff;padding:1.5rem}
-.ask p{margin-bottom:1rem}
-.ask .btn{width:100%;margin-top:.6rem}
-.ask .btn:not(.main){color:#fff;border-color:#fff}
-.ask .btn.main:hover{background:#fff;border-color:#fff;color:var(--ink)}
-@media (max-width:60rem){.feat,.cols{grid-template-columns:1fr}.side{position:static}.side nav{display:none}.card,.card.wide{grid-column:span 3}}
-@media (max-width:44rem){.card,.card.wide{grid-column:1/-1}}
-`;
-
-function page({ title, description, path, image, main, ld }) {
-	return `<!doctype html>
-<html lang="en-IN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)} | Bhavika Home Estate</title>
-<meta name="description" content="${esc(description)}">
-<link rel="canonical" href="https://bhavikahomeestate.com${path}">
-<meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(description)}">
-<meta property="og:url" content="https://bhavikahomeestate.com${path}">
-<meta property="og:image" content="https://bhavikahomeestate.com${image}">
-<meta name="twitter:card" content="summary_large_image">
-${icon}
-${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ""}
-<style>${css}${extra}</style>
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-${header}
-<main id="main">${main}</main>
-${footer}
-${bar}</body>
-</html>
-`;
-}
 
 const url = (a) => `/blog/${a.slug}/`;
 const card = (a, wide) => `<article class="card${wide ? " wide" : ""}"><a href="${url(a)}" tabindex="-1" aria-hidden="true"><img src="/img/${a.img}.webp" width="1200" height="675" loading="lazy" alt=""></a><h3><a href="${url(a)}">${esc(a.title)}</a></h3><p>${esc(a.intro)}</p><p class="meta">${DATE.text}, ${minutes(a)}</p></article>`;
@@ -202,10 +161,7 @@ writeFileSync(
 		main: `<div class="wrap blog-top"><h1>Blogs</h1><p class="lead">Guides for buying, selling and investing in property in Rewari, Gurgaon and Delhi NCR.</p></div>
 <div class="wrap" style="padding-bottom:clamp(4rem,8vw,6.5rem)">
 <article class="feat"><a href="${url(first)}" tabindex="-1" aria-hidden="true"><img src="/img/${first.img}.webp" width="1200" height="675" alt=""></a><div><h2><a href="${url(first)}">${esc(first.title)}</a></h2><p>${esc(first.intro)}</p><p class="meta">${DATE.text}, ${minutes(first)}</p><p><a class="btn" href="${url(first)}">Read article</a></p></div></article>
-<div class="grid">${rest.map((a, i) => card(a, i < 2)).join("")}</div></div>
-<section class="sister"><div class="wrap"><h2>From Mannat Home Estate</h2><p class="lead">More reading on our sister firm’s website.</p><div class="grid">${mannat
-			.map(([u, t, d, i]) => `<article class="card"><a href="https://mannathomeestate.com/${u}/" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/img/${i}.webp" width="640" height="360" loading="lazy" alt=""></a><h3><a href="https://mannathomeestate.com/${u}/" rel="noopener">${esc(t)}</a></h3><p class="meta">${d}</p></article>`)
-			.join("")}</div></div></section>`,
+<div class="grid">${rest.map((a, i) => card(a, i < 2)).join("")}</div></div>`,
 	}),
 );
 
@@ -224,7 +180,7 @@ articles.forEach((a, n) => {
 			path: url(a),
 			image: `/img/${a.img}.webp`,
 			ld: { "@context": "https://schema.org", "@type": "BlogPosting", headline: a.title, description: a.intro, datePublished: DATE.iso, image: `https://bhavikahomeestate.com/img/${a.img}.webp`, author: { "@type": "Organization", name: "Bhavika Home Estate" }, publisher: { "@type": "Organization", name: "Bhavika Home Estate" } },
-			main: `<article class="wrap post"><p class="crumb"><a href="/blog/">All blogs</a></p><h1>${esc(a.title)}</h1><p class="intro">${esc(a.intro)}</p><p class="meta">Bhavika Home Estate, ${DATE.text}, ${minutes(a)}</p><img class="hero-img" src="/img/${a.img}.webp" width="1200" height="675" alt="${esc(a.alt)}"><div class="cols"><div class="text">${text}<p class="meta" style="margin-top:2.5rem">This is general information, not legal or tax advice. Rules and rates change, so confirm them with the authority or a professional before you act.</p></div><aside class="side"><nav aria-label="In this article"><h2>In this article</h2><ol>${a.body.map(([h]) => `<li><a href="#${id(h)}">${esc(h)}</a></li>`).join("")}</ol></nav><div class="ask"><h2>Have a property in mind?</h2><p>Talk to our Rewari office before you decide.</p><a class="btn main" href="/#enquire">Send an enquiry</a><a class="btn" href="tel:+919729861211">Call 97298 61211</a></div></aside></div></article><section><div class="wrap"><h2 style="margin-bottom:2rem">Read next</h2><div class="grid">${related.map((r) => card(r)).join("")}</div></div></section>`,
+			main: `<article class="wrap post"><p class="crumb"><a href="/blog/">All blogs</a></p><h1>${esc(a.title)}</h1><p class="intro">${esc(a.intro)}</p><p class="meta">Bhavika Home Estate, ${DATE.text}, ${minutes(a)}</p><img class="hero-img" src="/img/${a.img}.webp" width="1200" height="675" alt="${esc(a.alt)}"><div class="cols"><div class="text">${text}${(a.posters ?? []).map((f) => `<figure class="pic"><img src="/projects-media/${f}.webp" width="1000" height="1050" loading="lazy" alt="Bhavika Home Estate insight poster"><figcaption>Our view. Figures are not guaranteed.</figcaption></figure>`).join("")}<p class="meta" style="margin-top:2.5rem">This is general information, not legal or tax advice. Rules and rates change, so confirm them with the authority or a professional before you act.</p></div><aside class="side"><nav aria-label="In this article"><h2>In this article</h2><ol>${a.body.map(([h]) => `<li><a href="#${id(h)}">${esc(h)}</a></li>`).join("")}</ol></nav><div class="ask"><h2>Have a property in mind?</h2><p>Talk to our Rewari office before you decide.</p><a class="btn main" href="/#enquire">Send an enquiry</a><a class="btn" href="tel:+919729861211">Call 97298 61211</a></div></aside></div></article><section><div class="wrap"><h2 style="margin-bottom:2rem">Read next</h2><div class="grid">${related.map((r) => card(r)).join("")}</div></div></section>`,
 		}),
 	);
 });

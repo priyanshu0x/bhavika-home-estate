@@ -3,7 +3,7 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"blog": "node scripts/blog.mjs",
+		"pages": "node scripts/projects.mjs && node scripts/blog.mjs",
 		"dev": "cf dev",
 		"build": "cf build",
 		"deploy": "cf deploy",

@@ -79,8 +79,13 @@ section{padding-block:clamp(4rem,9vw,7.5rem)}
 .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
 .nums dd{font:400 clamp(2.4rem,5vw,4rem)/1 Marcellus,Georgia,serif;color:var(--gold-ink)}
 .nums dt{margin-top:.5rem}.nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
-.logos{margin-top:2.2rem;background:#fff;display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:1.5rem 2rem;padding:2rem}
-.logos img{display:block;width:100%;max-width:10rem;height:auto;margin:auto}
+.logos{margin-top:2.2rem;background:#fff;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:1.5rem 0}
+.logos::-webkit-scrollbar{display:none}
+.logos li{flex:0 0 calc(100%/6);scroll-snap-align:start;padding:1rem 1.2rem;text-align:center;font:400 1.45rem/1.2 Marcellus,Georgia,serif;display:grid;place-items:center;min-height:5rem}
+.locs{margin-top:2.4rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.locs a{position:relative;display:block;aspect-ratio:3/2;overflow:hidden;text-decoration:none}
+.locs img{width:100%;height:100%;object-fit:cover;display:block}
+.locs b{position:absolute;inset:auto 0 0;padding:.7rem 1rem;background:var(--ink);color:#fff;font:400 1.3rem/1.3 Marcellus,Georgia,serif}
 .stars{color:#a67c00;letter-spacing:.1em}
 .revs{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-bottom:2rem}
 .revs li{border-left:5px solid var(--gold);padding-left:1.2rem}
@@ -89,6 +94,15 @@ blockquote{margin:.4rem 0 .8rem;font-size:1.12rem}.revs p{font-weight:600}
 .faq summary{padding:1rem 0;font-weight:600;cursor:pointer}
 .faq p{padding:0 0 1.2rem;color:var(--soft);max-width:44rem}
 .map{display:block;width:100%;height:24rem;border:0;margin-top:3rem;background:#fff}
+.vid video{width:100%;max-width:22rem;height:auto;aspect-ratio:478/850;display:block;background:var(--ink);border-bottom:5px solid var(--gold)}
+.about h2{margin-bottom:1.2rem}
+.pj{margin-top:2.4rem;display:grid;grid-template-columns:repeat(2,1fr);gap:3rem 2rem}
+.pj img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;border-bottom:5px solid var(--gold);background:#fff}
+.pj .qr{width:6rem;aspect-ratio:1;border:0;margin-top:.6rem}
+.pj h3{font:400 1.8rem/1.2 Marcellus,Georgia,serif;margin:1rem 0 .3rem}
+.pj h3 a{text-decoration:none}.pj h3 a:hover{text-decoration:underline;text-decoration-color:var(--gold)}
+.pj>li{min-width:0}.pj ul{list-style:disc;padding-left:1.2rem;margin-top:.5rem}.pj p{overflow-wrap:anywhere}
+.pj p+p{margin-top:.4rem}.pj .st{color:var(--soft)}
 .about p{max-width:40rem;font-size:1.15rem}
 .about p+p{margin-top:1rem}
 .contact{background:var(--ink);color:#fff}
@@ -135,7 +149,7 @@ footer a{display:inline-block;padding:.2rem 0}
 .top.open nav{display:block;position:absolute;top:100%;left:0;right:0;padding:.5rem var(--pad) 1rem;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-height:calc(100vh - 4.5rem);overflow:auto}
 .top.open nav a{display:block;padding:.9rem 0;font-size:1.15rem}
 .top.open nav a+a{border-top:1px solid var(--line)}
-.split{grid-template-columns:1fr}.hero p{max-width:21rem}.sun{width:42vw}}
+.split{grid-template-columns:1fr}.locs{grid-template-columns:1fr 1fr}.logos li{flex-basis:25%}.hero p{max-width:21rem}.sun{width:42vw}}
 @media (max-width:44rem){
 .top .btn{display:none}
 .brand svg{width:4rem}
@@ -143,6 +157,8 @@ footer a{display:inline-block;padding:.2rem 0}
 .row{margin-top:5rem}
 .row{grid-template-columns:1fr 1fr}
 .cities,.nums{grid-template-columns:1fr 1fr}
+.locs,.pj{grid-template-columns:1fr}
+.logos li{flex-basis:50%}
 .revs{grid-template-columns:1fr}
 .row svg{height:8.5rem}
 .row span{padding:.7rem 0 1.5rem}
@@ -165,9 +181,6 @@ footer{padding-bottom:6rem}
 .card.wide{grid-column:span 3}
 .card h3{font:400 1.5rem/1.25 Marcellus,Georgia,serif;margin:1rem 0 .5rem}
 .card p+p{margin-top:.5rem}
-.sister{background:var(--mist)}
-.sister .card h3{font-size:1.25rem}
-.sister .card img{border:0}
 .crumb{margin-bottom:1.4rem}
 .post{padding-top:clamp(2rem,5vw,3.5rem)}
 .post h1{font-size:clamp(2.2rem,5vw,3.8rem);max-width:20ch;margin-bottom:1rem}
@@ -190,8 +203,19 @@ footer{padding-bottom:6rem}
 .ask .btn{width:100%;margin-top:.6rem}
 .ask .btn:not(.main){color:#fff;border-color:#fff}
 .ask .btn.main:hover{background:#fff;border-color:#fff;color:var(--ink)}
+.facts{width:100%;border-collapse:collapse;margin:1.2rem 0}
+.facts th,.facts td{text-align:left;vertical-align:top;padding:.7rem 1rem .7rem 0;border-bottom:1px solid var(--line)}
+.facts th{width:38%;font-weight:600}
+.scroll{overflow-x:auto}
+.pic{margin:1.5rem 0 0}.pic img{width:100%;height:auto;display:block}
+.pic figcaption{font-size:.92rem;color:var(--soft);margin-top:.5rem}
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:1.2rem}
+.gal img{width:100%;height:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.rera{display:flex;gap:1.2rem;align-items:center;margin-top:1.2rem;padding:1.1rem 1.2rem;background:var(--mist);border-left:5px solid var(--gold)}
+.cols>*{min-width:0}.rera p{min-width:0;overflow-wrap:anywhere}.facts td{overflow-wrap:anywhere}
+.rera img{width:8.5rem;height:auto;flex:none}
 @media (max-width:60rem){.feat,.cols{grid-template-columns:1fr}.side{position:static}.side nav{display:none}.card,.card.wide{grid-column:span 3}}
-@media (max-width:44rem){.card,.card.wide{grid-column:1/-1}}
+@media (max-width:44rem){.rera{flex-direction:column;align-items:flex-start}.card,.card.wide{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -219,7 +243,7 @@ footer{padding-bottom:6rem}
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && top.classList.contains("open")) { set(false); button.focus(); } });
 })();
 </script></header>
-<main id="main"><article class="wrap post"><p class="crumb"><a href="/blog/">All blogs</a></p><h1>How to choose a shop or commercial space</h1><p class="intro">A shop earns from the people who pass it. Judge the footfall and the paperwork with the same care.</p><p class="meta">Bhavika Home Estate, 29 November 2026, 2 min read</p><img class="hero-img" src="/img/a-shops.webp" width="1200" height="675" alt="Busy market street with shops and scooters"><div class="cols"><div class="text"><h2 id="count-people-before-you-count-square-feet">Count people before you count square feet</h2><p>Stand outside on a weekday morning, a weekday evening and a Sunday. Note who passes, whether they stop, and where they park. Ten minutes of watching will tell you more than a brochure.</p><p>Compare the same shop on both sides of the road. A divider, a drain or a missing turn can cut a location in half.</p><h2 id="understand-the-area-you-pay-for">Understand the area you pay for</h2><p>Ask for carpet area, the usable floor inside the walls, as well as the super area being charged. Two shops with the same super area can have very different usable space.</p><p>Check the frontage, ceiling height, signage space, water point and power load. These matter more to a tenant than the total size.</p><h2 id="permitted-use-and-approvals">Permitted use and approvals</h2><ul><li>Is commercial use allowed on this plot and this floor?</li><li>Has the building received its occupation certificate?</li><li>Are there limits on food, storage or late hours?</li><li>Is fire safety in place?</li><li>For a new project, is it registered with RERA?</li></ul><h2 id="if-there-is-a-tenant-already">If there is a tenant already</h2><p>Read the lease. Check the rent, the deposit, the lock-in, who pays maintenance and tax, and how rent increases. Ask for bank entries that show the rent being received.</p><p>A high rent from a tenant who may leave next month is not a return. Look at what nearby shops actually rent for.</p><h2 id="assured-return-offers">Assured return offers</h2><p>Some sellers promise a fixed monthly return until possession. Ask who pays it, from what money, and what happens if they stop. Value the shop without the promise, and then decide.</p><p class="meta" style="margin-top:2.5rem">This is general information, not legal or tax advice. Rules and rates change, so confirm them with the authority or a professional before you act.</p></div><aside class="side"><nav aria-label="In this article"><h2>In this article</h2><ol><li><a href="#count-people-before-you-count-square-feet">Count people before you count square feet</a></li><li><a href="#understand-the-area-you-pay-for">Understand the area you pay for</a></li><li><a href="#permitted-use-and-approvals">Permitted use and approvals</a></li><li><a href="#if-there-is-a-tenant-already">If there is a tenant already</a></li><li><a href="#assured-return-offers">Assured return offers</a></li></ol></nav><div class="ask"><h2>Have a property in mind?</h2><p>Talk to our Rewari office before you decide.</p><a class="btn main" href="/#enquire">Send an enquiry</a><a class="btn" href="tel:+919729861211">Call 97298 61211</a></div></aside></div></article><section><div class="wrap"><h2 style="margin-bottom:2rem">Read next</h2><div class="grid"><article class="card"><a href="/blog/industrial-property-what-to-check/" tabindex="-1" aria-hidden="true"><img src="/img/a-industrial.webp" width="1200" height="675" loading="lazy" alt=""></a><h3><a href="/blog/industrial-property-what-to-check/">Industrial sheds and warehouses: what to check</a></h3><p>For a factory or warehouse, the wrong road or power load can cost more than the land.</p><p class="meta">29 November 2026, 2 min read</p></article><article class="card"><a href="/blog/documents-to-check-before-buying-property-haryana/" tabindex="-1" aria-hidden="true"><img src="/img/a-documents.webp" width="1200" height="675" loading="lazy" alt=""></a><h3><a href="/blog/documents-to-check-before-buying-property-haryana/">Documents to check before buying property in Haryana</a></h3><p>A property is only as good as its papers. Here is what to ask for, what each document tells you, and when to walk away.</p><p class="meta">29 November 2026, 2 min read</p></article><article class="card"><a href="/blog/buying-a-plot-in-rewari-checklist/" tabindex="-1" aria-hidden="true"><img src="/img/a-plots.webp" width="1200" height="675" loading="lazy" alt=""></a><h3><a href="/blog/buying-a-plot-in-rewari-checklist/">Buying a plot in Rewari: a ground-level checklist</a></h3><p>Plots look simple, which is why problems get missed. Use this list on your first and second visits.</p><p class="meta">29 November 2026, 2 min read</p></article></div></div></section></main>
-<footer><div class="wrap"><p>Bhavika Home Estate, Rewari, Haryana</p><p>Privacy: enquiry details are emailed to our office and used only to respond to you. The form uses Google reCAPTCHA, covered by Google’s <a href="https://policies.google.com/privacy">privacy policy</a> and <a href="https://policies.google.com/terms">terms</a>.</p><p>Rewari photo: <a href="https://commons.wikimedia.org/wiki/File:Historic_%27Delhie_Gate%27_at_Rewari.JPG" rel="noopener">Delhi Gate</a> by Sudhirkbhargava, cropped and colour-adjusted, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a>. Other city photos: Unsplash.</p></div></footer>
+<main id="main"><article class="wrap post"><p class="crumb"><a href="/blog/">All blogs</a></p><h1>How to choose a shop or commercial space</h1><p class="intro">A shop earns from the people who pass it. Judge the footfall and the paperwork with the same care.</p><p class="meta">Bhavika Home Estate, 29 November 2026, 2 min read</p><img class="hero-img" src="/img/a-shops.webp" width="1200" height="675" alt="Busy market street with shops and scooters"><div class="cols"><div class="text"><h2 id="count-people-before-you-count-square-feet">Count people before you count square feet</h2><p>Stand outside on a weekday morning, a weekday evening and a Sunday. Note who passes, whether they stop, and where they park. Ten minutes of watching will tell you more than a brochure.</p><p>Compare the same shop on both sides of the road. A divider, a drain or a missing turn can cut a location in half.</p><h2 id="understand-the-area-you-pay-for">Understand the area you pay for</h2><p>Ask for carpet area, the usable floor inside the walls, as well as the super area being charged. Two shops with the same super area can have very different usable space.</p><p>Check the frontage, ceiling height, signage space, water point and power load. These matter more to a tenant than the total size.</p><h2 id="permitted-use-and-approvals">Permitted use and approvals</h2><ul><li>Is commercial use allowed on this plot and this floor?</li><li>Has the building received its occupation certificate?</li><li>Are there limits on food, storage or late hours?</li><li>Is fire safety in place?</li><li>For a new project, is it registered with RERA?</li></ul><h2 id="if-there-is-a-tenant-already">If there is a tenant already</h2><p>Read the lease. Check the rent, the deposit, the lock-in, who pays maintenance and tax, and how rent increases. Ask for bank entries that show the rent being received.</p><p>A high rent from a tenant who may leave next month is not a return. Look at what nearby shops actually rent for.</p><h2 id="assured-return-offers">Assured return offers</h2><p>Some sellers promise a fixed monthly return until possession. Ask who pays it, from what money, and what happens if they stop. Value the shop without the promise, and then decide.</p><p class="meta" style="margin-top:2.5rem">This is general information, not legal or tax advice. Rules and rates change, so confirm them with the authority or a professional before you act.</p></div><aside class="side"><nav aria-label="In this article"><h2>In this article</h2><ol><li><a href="#count-people-before-you-count-square-feet">Count people before you count square feet</a></li><li><a href="#understand-the-area-you-pay-for">Understand the area you pay for</a></li><li><a href="#permitted-use-and-approvals">Permitted use and approvals</a></li><li><a href="#if-there-is-a-tenant-already">If there is a tenant already</a></li><li><a href="#assured-return-offers">Assured return offers</a></li></ol></nav><div class="ask"><h2>Have a property in mind?</h2><p>Talk to our Rewari office before you decide.</p><a class="btn main" href="/#enquire">Send an enquiry</a><a class="btn" href="tel:+919729861211">Call 97298 61211</a></div></aside></div></article><section><div class="wrap"><h2 style="margin-bottom:2rem">Read next</h2><div class="grid"><article class="card"><a href="/blog/industrial-property-what-to-check/" tabindex="-1" aria-hidden="true"><img src="/img/a-industrial.webp" width="1200" height="675" loading="lazy" alt=""></a><h3><a href="/blog/industrial-property-what-to-check/">Industrial sheds and warehouses: what to check</a></h3><p>For a factory or warehouse, the wrong road or power load can cost more than the land.</p><p class="meta">29 November 2026, 2 min read</p></article><article class="card"><a href="/blog/why-rewari-real-estate/" tabindex="-1" aria-hidden="true"><img src="/img/a-rewari.webp" width="1200" height="675" loading="lazy" alt=""></a><h3><a href="/blog/why-rewari-real-estate/">Why buyers are looking at Rewari</a></h3><p>Highways, industry and a planned rapid rail corridor are bringing attention to Rewari. Here is what is driving it, and what to check.</p><p class="meta">29 November 2026, 2 min read</p></article><article class="card"><a href="/blog/why-invest-in-residential-plots/" tabindex="-1" aria-hidden="true"><img src="/img/a-resplots.webp" width="1200" height="675" loading="lazy" alt=""></a><h3><a href="/blog/why-invest-in-residential-plots/">Why invest in residential plots</a></h3><p>A plot gives you land, freedom to build and low upkeep. It also needs patience. Here are both sides.</p><p class="meta">29 November 2026, 2 min read</p></article></div></div></section></main>
+<footer><div class="wrap"><p>Bhavika Home Estate, Rewari, Haryana</p><p>Privacy: enquiry details are emailed to our office and used only to respond to you. The form uses Google reCAPTCHA, covered by Google’s <a href="https://policies.google.com/privacy">privacy policy</a> and <a href="https://policies.google.com/terms">terms</a>.</p><p>Rewari photo: <a href="https://commons.wikimedia.org/wiki/File:Historic_%27Delhie_Gate%27_at_Rewari.JPG" rel="noopener">Delhi Gate</a> by Sudhirkbhargava, cropped and colour-adjusted, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a>. Other city and location photos are representative, from Unsplash, except Dharuhera (Bestech City Center, by Baba Ovian, CC0).</p></div></footer>
 </body>
 </html>

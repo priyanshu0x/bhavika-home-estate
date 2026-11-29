@@ -7,7 +7,7 @@ export default defineConfig(({ mode }) => ({
 		name: "bhavika-home-estate",
 		compatibilityDate: "2026-11-23",
 		entrypoint,
-		assets: { runWorkerFirst: ["/api/*"] },
+		assets: { runWorkerFirst: ["/api/*", "/projects-media/*.mp4"] },
 		domains: ["bhavikahomeestate.com", "www.bhavikahomeestate.com"],
 		observability: { enabled: true },
 		env: {
@@ -17,6 +17,7 @@ export default defineConfig(({ mode }) => ({
 					? "bhavikahomeestate.com,www.bhavikahomeestate.com"
 					: "testkey.google.com",
 			),
+			ASSETS: bindings.assets(),
 			RECAPTCHA_SECRET: bindings.secret(),
 			LIMITER: bindings.rateLimit({ namespace: "29101", simple: { limit: 5, period: 60 } }),
 			EMAIL: bindings.sendEmail({

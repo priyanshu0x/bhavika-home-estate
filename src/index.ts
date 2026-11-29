@@ -143,9 +143,37 @@ async function handleEnquiry(request: Request, env: Env): Promise<Response> {
 	return Response.json({ ok: true });
 }
 
+// Static assets ignore Range headers, and Safari needs them to play video.
+async function serveVideo(request: Request, env: Env): Promise<Response> {
+	const asset = await env.ASSETS.fetch(new Request(request.url));
+	if (!asset.ok) return asset;
+	const headers = new Headers(asset.headers);
+	headers.set("accept-ranges", "bytes");
+	const range = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get("range") ?? "");
+	if (!range || (!range[1] && !range[2]))
+		return new Response(request.method === "HEAD" ? null : asset.body, { headers });
+
+	const file = await asset.arrayBuffer();
+	const size = file.byteLength;
+	const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+	const end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+	if (start > end) {
+		return new Response(null, { status: 416, headers: { "content-range": `bytes */${size}` } });
+	}
+	headers.set("content-range", `bytes ${start}-${end}/${size}`);
+	headers.set("content-length", String(end - start + 1));
+	headers.delete("etag");
+	return new Response(request.method === "HEAD" ? null : file.slice(start, end + 1), {
+		status: 206,
+		headers,
+	});
+}
+
 export default {
 	async fetch(request: Request, env: Env): Promise<Response> {
-		if (new URL(request.url).pathname === "/api/enquiry") return handleEnquiry(request, env);
+		const { pathname } = new URL(request.url);
+		if (pathname === "/api/enquiry") return handleEnquiry(request, env);
+		if (pathname.endsWith(".mp4")) return serveVideo(request, env);
 		return fail(404, "Not found.");
 	},
 };

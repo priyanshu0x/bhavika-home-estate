@@ -188,3 +188,48 @@ describe("email", () => {
 		expect(log).not.toContain("Asha Rao");
 	});
 });
+
+describe("video ranges", () => {
+	const get = (range?: string) => {
+		env.ASSETS = {
+			fetch: async () =>
+				new Response(new Uint8Array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]), {
+					headers: { "content-type": "video/mp4" },
+				}),
+		};
+		return worker.fetch(
+			new Request(`${SITE}/projects-media/a.mp4`, { headers: range ? { range } : {} }),
+			env,
+		);
+	};
+	it.each([
+		["bytes=0-1", "bytes 0-1/10", [0, 1]],
+		["bytes=7-", "bytes 7-9/10", [7, 8, 9]],
+		["bytes=-2", "bytes 8-9/10", [8, 9]],
+		["bytes=8-99", "bytes 8-9/10", [8, 9]],
+	])("serves %s", async (range, contentRange, bytes) => {
+		const r = await get(range);
+		expect(r.status).toBe(206);
+		expect(r.headers.get("content-range")).toBe(contentRange);
+		expect(r.headers.get("content-type")).toBe("video/mp4");
+		expect([...new Uint8Array(await r.arrayBuffer())]).toEqual(bytes);
+	});
+	it.each(["bytes=10-", "bytes=5-2", "bytes=-0"])("rejects %s", async (range) => {
+		const r = await get(range);
+		expect(r.status).toBe(416);
+		expect(r.headers.get("content-range")).toBe("bytes */10");
+	});
+	it("serves the whole file without a range", async () => {
+		const r = await get();
+		expect(r.status).toBe(200);
+		expect(r.headers.get("accept-ranges")).toBe("bytes");
+	});
+	it("passes through a missing file", async () => {
+		env.ASSETS = { fetch: async () => new Response(null, { status: 404 }) };
+		const r = await worker.fetch(
+			new Request(`${SITE}/projects-media/x.mp4`, { headers: { range: "bytes=0-1" } }),
+			env,
+		);
+		expect(r.status).toBe(404);
+	});
+});
