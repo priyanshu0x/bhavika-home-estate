@@ -8,6 +8,7 @@ export default defineConfig(({ mode }) => ({
 		compatibilityDate: "2026-11-23",
 		entrypoint,
 		assets: { runWorkerFirst: ["/api/*"] },
+		domains: ["bhavikahomeestate.com", "www.bhavikahomeestate.com"],
 		observability: { enabled: true },
 		env: {
 			// Google's public test keys always report this hostname, so it is only accepted in development.

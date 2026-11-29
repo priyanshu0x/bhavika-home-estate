@@ -4,6 +4,7 @@ Single-page site for bhavikahomeestate.com on Cloudflare Workers Static Assets.
 
 - `public/index.html`: the whole page (styles, scripts, drawings and fonts are inline)
 - `src/index.ts`: `POST /api/enquiry` checks reCAPTCHA and emails the enquiry
+- `scripts/blog.mjs`: blog articles; run `npm run blog` after editing them or the header, footer or styles
 - `cloudflare.config.ts`: Worker name, bindings and domains
 
 ## Work on it
