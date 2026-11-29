@@ -124,7 +124,7 @@ for (const p of live) {
 	writeFileSync(
 		`public/projects/${p.slug}/index.html`,
 		page({
-			title: `${p.name}, ${p.place}`,
+			title: p.name.includes("Sector") ? `${p.name}, Rewari` : `${p.name}, ${p.place}`,
 			description: p.line,
 			path: url(p),
 			image: `${M}${p.img}.webp`,
