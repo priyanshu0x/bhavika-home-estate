@@ -10,7 +10,8 @@ Status on 29 November 2026. This is a working list, not legal advice.
 - [ ] Confirmation of the "associate developers" names. They were read from the office wall, video and project files
 - [ ] Written confirmation from the developer that Swarnim Central commercial units may be sold
 - [ ] Phone scan of both Swarnim QR codes. They are cropped from brochure scans
-- [ ] Consent of the people in the video
+- [ ] Consent of the people in the videos
+- [ ] Swarnim videos: "fully refundable" ₹49,000, 40/30/30 plan, and "book now" are the developer's or client's claims. Both use the Swarnim Central name; they are on the 748-2025 page because the size, rate and amount match its brochure. Confirm
 - [ ] Pyramid Whitefield: approach road is 84 m in the client's message and 75 m on the master plan; some plots exceed 320 sq yd
 - [ ] Review of the articles, FAQ answers, location list and Best locations heading
 - [ ] Visiting cards print two wrong addresses: `bhavikahomestste.com` and `bhavikahomestate.com`

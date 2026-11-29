@@ -23,6 +23,7 @@ Edit the `projects` array in `scripts/projects.mjs`.
 | `table`, `rates` | `[heading, [columns], [rows], optional note]` |
 | `plans` | `[image, caption, width, height]` |
 | `gallery`, `poster`, `img` | Images in `public/projects-media/` |
+| `videos`, `videoNote` | `[video name, caption]`, and the note below. Each needs `<name>.mp4` and `<name>-poster.webp` in `public/projects-media/` |
 | `files` | `[file in public/files/, label]` |
 
 Projects without a RERA number go in the `upcoming` array. Those cards carry no enquiry link on purpose. When
