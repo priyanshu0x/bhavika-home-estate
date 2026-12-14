@@ -13,6 +13,7 @@ Status on 29 November 2026. This is a working list, not legal advice.
 - [ ] Consent of the people in the videos
 - [ ] Swarnim videos: "fully refundable" ₹49,000, 40/30/30 plan, and "book now" are the developer's or client's claims. Both use the Swarnim Central name; they are on the 748-2025 page because the size, rate and amount match its brochure. Confirm
 - [ ] Pyramid Whitefield: approach road is 84 m in the client's message and 75 m on the master plan; some plots exceed 320 sq yd
+- [ ] Plot valuation article: ₹70,000-75,000 base and ₹80,500-86,250 per sq yd for Antriksh Central Greens are the firm's own figures, from its poster, for a project without RERA registration
 - [ ] Review of the articles, FAQ answers, location list and Best locations heading
 - [ ] Visiting cards print two wrong addresses: `bhavikahomestste.com` and `bhavikahomestate.com`
 
@@ -25,7 +26,8 @@ Status on 29 November 2026. This is a working list, not legal advice.
 | Swarnim, Sector 22 | HRERA-PKL-RWR-748-2025 | Registration window closed 25 October 2026 |
 | Swarnim Central | HRERA-PKL-RWR-747-2025 | Certificate: no sale of commercial units until building plans are submitted; QR code must appear in advertisements |
 | Pyramid Whitefield | RC/REP/HARERA/GGM/1102/834/2026/74 | Client confirmed it is the Sector 85 project |
-| Two DDJAY projects, Sector 22 | Awaited | Licence only. Shown as information, at the client's request, with no enquiry link |
+| Antriksh Central Greens, Sector 22 | Awaited | Licence 213 of 2026. Shown first, at the client's request, as information only; its page offers "Ask for updates", not booking |
+| DDJAY plots on NH-71, Sector 22 | Awaited | Licence only. Shown as information, with no enquiry link |
 
 The numbers come from the developers' material and have not been checked against the RERA website.
 Advertising a project before RERA registration is restricted by the RERA Act.

@@ -26,7 +26,7 @@ Edit the `projects` array in `scripts/projects.mjs`.
 | `videos`, `videoNote` | `[video name, caption]`, and the note below. Each needs `<name>.mp4` and `<name>-poster.webp` in `public/projects-media/` |
 | `files` | `[file in public/files/, label]` |
 
-Projects without a RERA number go in the `upcoming` array. Those cards carry no enquiry link on purpose. When
+A project with `upcoming: true` stays in `projects` but shows "Upcoming", hides the RERA link and the card's enquiry link, and offers "Ask for updates". Short entries without a page go in the `upcoming` array. Those cards carry no enquiry link on purpose. When
 the number arrives, move the project to `projects`. See [Compliance](compliance.md).
 
 The "Featured projects with RERA numbers shown" figure on the home page is typed by hand. Update it when the

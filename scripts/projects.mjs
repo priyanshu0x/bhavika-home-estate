@@ -7,6 +7,28 @@ const M = "/projects-media/";
 
 const projects = [
 	{
+		slug: "antriksh-central-greens-rewari",
+		name: "Antriksh Central Greens",
+		place: "Sector 22, Rewari",
+		kind: "Upcoming DDJAY residential plots",
+		upcoming: true,
+		img: "antriksh-gate",
+		line: "188 plots of about 92 to 179 sq yd on 10.49 acres. Licence received, RERA registration awaited.",
+		intro: "An upcoming affordable plotted colony under the Deen Dayal Jan Awas Yojana, by Antriksh India Projects, in Sector 22, Rewari.",
+		rera: "Awaited. Licence 213 of 2026 dated 03-11-2026",
+		notice: "This project has a licence but is not yet registered with RERA. This page is information only. No booking or payment is being taken until it is registered. Ask us to tell you when it is.",
+		facts: [["Developer", "Antriksh India Projects Pvt. Ltd."], ["Location", "Sector 22, Rewari, Haryana"], ["Type", "Affordable residential plotted colony under DDJAY, 2016"], ["Licence", "213 of 2026 dated 03-11-2026"], ["Layout plan", "Drawing no. 12695 dated 04-11-2026"], ["Total area", "10.4875 acres"], ["Residential plots", "188, about 92 to 179 sq yd (77 to 150 sq m). Most are about 141 to 169 sq yd"], ["Commercial", "0.4195 acre"], ["Community area", "1.04875 acres"], ["Green area", "0.787 acre, 7.5% of the scheme"], ["Roads", "24 metre roads on the edges and through the colony, 9 metre internal roads"], ["RERA", "Registration awaited"]],
+		sections: [
+			["Highlights", ["All plots east or west facing", "Wide internal roads, street lights and landscaped avenues", "Parks and green spaces", "Near NH-11, NH-71 and NH-8, with a proposed Delhi-Rewari-Alwar RRTS", "In the same sector as Swarnim and the Tathastu township"]],
+			["Also on the layout plan", ["An 11 kV power line and an 11 karam nala along the south-west side", "Revenue rastas of 3 and 5 karam along the edges, which must stay open", "LED street lighting and solar power plant conditions set by the licence"], "Check where a plot sits relative to these before choosing it."],
+		],
+		table: ["Plot sizes on the layout plan", ["Plots", "Sq m", "Sq yd", "Number"], [["1-26", "105.369", "126.0", "26"], ["27-60", "141.000", "168.6", "34"], ["61-64", "120.318", "143.9", "4"], ["65", "108.000", "129.2", "1"], ["66", "150.000", "179.4", "1"], ["67-73", "126.900", "151.8", "7"], ["74", "116.799", "139.7", "1"], ["75", "96.780", "115.7", "1"], ["76", "77.000", "92.1", "1"], ["77-128", "126.900", "151.8", "52"], ["129-170", "117.900", "141.0", "42"], ["171-181", "121.140", "144.9", "11"], ["182-185", "127.440", "152.4", "4"], ["186", "149.940", "179.3", "1"], ["187", "109.722", "131.2", "1"], ["188", "82.000", "98.1", "1"]], "Square yards are converted from the square metres on the plan."],
+		plans: [["antriksh-layout", "Approved layout plan", 3000, 2134]],
+		gallery: [],
+		files: [["antriksh-central-greens-layout-plan.pdf", "Layout plan (PDF, 1 MB)"]],
+		read: ["/blog/how-to-calculate-the-value-of-a-plot/", "Our valuation of Antriksh Central Greens plots"],
+	},
+	{
 		slug: "pyramid-emerald-estate-rewari",
 		name: "Pyramid Emerald Estate",
 		place: "Sector 22 and 33, Rewari",
@@ -104,7 +126,6 @@ const projects = [
 // Upcoming projects have a licence but no RERA number yet. The RERA Act does not allow bookings or
 // invitations to buy before registration, so these cards carry information only, with no enquiry link.
 const upcoming = [
-	{ name: "DDJAY project by Antriksh India", place: "Sector 22, Rewari", img: "up-gate", points: ["All plots east and west facing", "Wide internal roads, street lights and landscaped avenues", "Parks and green spaces", "Near NH-11, NH-71 and NH-8, with a proposed Delhi-Rewari-Alwar RRTS"] },
 	{ name: "DDJAY plots on NH-71", place: "Sector 22, Rewari", img: "up-plots", points: ["Plot sizes 125 to 180 sq yd", "Clubhouse and kids play area", "24x7 security, parks and wide roads", "Near NH-8 and NH-11, with a proposed RRTS"] },
 ];
 
@@ -122,7 +143,7 @@ for (const p of live) {
 				`<h2>${esc(title)}</h2><div class="scroll"><table class="facts"><thead><tr>${heads.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${note ? `<p>${esc(note)}</p>` : ""}`,
 		)
 		.join("");
-	const ask = `/?about=${encodeURIComponent(`${p.name}, ${p.place}`)}#enquire`;
+	const ask = `/?about=${encodeURIComponent(p.upcoming ? `RERA updates for ${p.name}, ${p.place}` : `${p.name}, ${p.place}`)}#enquire`;
 	writeFileSync(
 		`public/projects/${p.slug}/index.html`,
 		page({
@@ -130,13 +151,13 @@ for (const p of live) {
 			description: p.line,
 			path: url(p),
 			image: `${M}${p.img}.webp`,
-			main: `<article class="wrap post"><p class="crumb"><a href="/#properties">All projects</a></p><h1>${esc(p.name)}</h1><p class="intro">${esc(p.intro)}</p><p class="meta">${esc(p.kind)}, ${esc(p.place)}</p><img class="hero-img" src="${M}${p.img}.webp" width="1440" height="810" alt="${esc(p.name)}"><div class="cols"><div class="text"><h2>Project details</h2><table class="facts"><tbody>${p.facts.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table><div class="rera">${p.qr ? `<img src="${M}${p.qr}.png" width="360" height="360" loading="lazy" alt="RERA QR code for this project">` : ""}<p><b>HRERA registration</b><br>${esc(p.rera)}<br><a href="https://haryanarera.gov.in" rel="noopener">Check on haryanarera.gov.in</a></p></div>${p.notice ? `<p class="rera"><b>${esc(p.notice)}</b></p>` : ""}${p.sections.map(([h, xs, note]) => `<h2>${esc(h)}</h2>${list(xs)}${note ? `<p>${esc(note)}</p>` : ""}`).join("")}${table}${p.plans.map(([f, c, w, h]) => `<figure class="pic"><a href="${M}${f}.webp"><img src="${M}${f}.webp" width="${w}" height="${h}" loading="lazy" alt="${esc(c)} of ${esc(p.name)}"></a><figcaption>${esc(c)}. Select the image to enlarge it.</figcaption></figure>`).join("")}${p.gallery.length ? `<h2>Gallery</h2><div class="gal">${p.gallery.map((g) => `<a href="${M}${g}.webp"><img src="${M}${g}.webp" width="1440" height="900" loading="lazy" alt="${esc(p.name)}, artist's impression"></a>`).join("")}</div>` : ""}${p.videos ? `<h2>Videos</h2><div class="vids">${p.videos.map(([f, c]) => `<figure><video controls preload="none" playsinline width="720" height="1280" poster="${M}${f}-poster.webp" aria-label="${esc(c)}"><source src="${M}${f}.mp4" type="video/mp4"><a href="${M}${f}.mp4">Watch the video</a></video><figcaption>${esc(c)}</figcaption></figure>`).join("")}</div><p>${esc(p.videoNote)}</p>` : ""}${p.poster ? `<figure class="pic"><img src="${M}${p.poster[0]}.webp" width="${p.poster[1]}" height="${p.poster[2]}" loading="lazy" alt="Bhavika Home Estate poster for ${esc(p.name)}"></figure>` : ""}${p.files.length ? `<h2>Downloads</h2><ul>${p.files.map(([f, t]) => `<li><a href="/files/${f}">${esc(t)}</a></li>`).join("")}</ul>` : ""}<p class="meta" style="margin-top:2.5rem">Details come from the developer's material. Images are artist's impressions, reference images or plans and are not to scale. Verify everything with the developer and RERA before you pay. This page is not a legal offer.</p></div><aside class="side"><div class="ask"><h2>Interested in this project?</h2><p>Ask for price, availability and a site visit.</p><a class="btn main" href="${ask}">Send an enquiry</a><a class="btn" href="tel:+919729861211">Call 97298 61211</a><a class="btn" href="https://wa.me/919729861211?text=${encodeURIComponent(`Hello, I am interested in ${p.name}, ${p.place}.`)}" rel="noopener">WhatsApp</a></div></aside></div></article><section></section>`,
+			main: `<article class="wrap post"><p class="crumb"><a href="/#properties">All projects</a></p><h1>${esc(p.name)}</h1><p class="intro">${esc(p.intro)}</p><p class="meta">${esc(p.kind)}, ${esc(p.place)}</p><img class="hero-img" src="${M}${p.img}.webp" width="1440" height="810" alt="${esc(p.name)}"><div class="cols"><div class="text"><h2>Project details</h2><table class="facts"><tbody>${p.facts.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table><div class="rera">${p.qr ? `<img src="${M}${p.qr}.png" width="360" height="360" loading="lazy" alt="RERA QR code for this project">` : ""}<p><b>HRERA registration</b><br>${esc(p.rera)}${p.upcoming ? "" : `<br><a href="https://haryanarera.gov.in" rel="noopener">Check on haryanarera.gov.in</a>`}</p></div>${p.notice ? `<p class="rera"><b>${esc(p.notice)}</b></p>` : ""}${p.sections.map(([h, xs, note]) => `<h2>${esc(h)}</h2>${list(xs)}${note ? `<p>${esc(note)}</p>` : ""}`).join("")}${table}${p.plans.map(([f, c, w, h]) => `<figure class="pic"><a href="${M}${f}.webp"><img src="${M}${f}.webp" width="${w}" height="${h}" loading="lazy" alt="${esc(c)} of ${esc(p.name)}"></a><figcaption>${esc(c)}. Select the image to enlarge it.</figcaption></figure>`).join("")}${p.gallery.length ? `<h2>Gallery</h2><div class="gal">${p.gallery.map((g) => `<a href="${M}${g}.webp"><img src="${M}${g}.webp" width="1440" height="900" loading="lazy" alt="${esc(p.name)}, artist's impression"></a>`).join("")}</div>` : ""}${p.videos ? `<h2>Videos</h2><div class="vids">${p.videos.map(([f, c]) => `<figure><video controls preload="none" playsinline width="720" height="1280" poster="${M}${f}-poster.webp" aria-label="${esc(c)}"><source src="${M}${f}.mp4" type="video/mp4"><a href="${M}${f}.mp4">Watch the video</a></video><figcaption>${esc(c)}</figcaption></figure>`).join("")}</div><p>${esc(p.videoNote)}</p>` : ""}${p.poster ? `<figure class="pic"><img src="${M}${p.poster[0]}.webp" width="${p.poster[1]}" height="${p.poster[2]}" loading="lazy" alt="Bhavika Home Estate poster for ${esc(p.name)}"></figure>` : ""}${p.read ? `<p><a href="${p.read[0]}">${esc(p.read[1])}</a></p>` : ""}${p.files.length ? `<h2>Downloads</h2><ul>${p.files.map(([f, t]) => `<li><a href="/files/${f}">${esc(t)}</a></li>`).join("")}</ul>` : ""}<p class="meta" style="margin-top:2.5rem">Details come from the developer's material. Images are artist's impressions, reference images or plans and are not to scale. Verify everything with the developer and RERA before you pay. This page is not a legal offer.</p></div><aside class="side"><div class="ask">${p.upcoming ? `<h2>Want an update?</h2><p>We will tell you when this project is registered with RERA.</p><a class="btn main" href="${ask}">Ask for updates</a>` : `<h2>Interested in this project?</h2><p>Ask for price, availability and a site visit.</p><a class="btn main" href="${ask}">Send an enquiry</a>`}<a class="btn" href="tel:+919729861211">Call 97298 61211</a><a class="btn" href="https://wa.me/919729861211?text=${encodeURIComponent(`Hello, I am interested in ${p.name}, ${p.place}.`)}" rel="noopener">WhatsApp</a></div></aside></div></article><section></section>`,
 		}),
 	);
 }
 
 const cards = live
-	.map((p) => `<li><a href="${url(p)}" tabindex="-1" aria-hidden="true"><img src="${M}${p.img}.webp" width="1200" height="675" loading="lazy" alt=""></a><h3><a href="${url(p)}">${esc(p.name)}</a></h3><p class="st">${esc(p.place)}. ${esc(p.kind)}</p><p>${esc(p.line)}</p><p class="st">RERA: ${esc(p.rera)}</p>${p.qr ? `<img class="qr" src="${M}${p.qr}.png" width="360" height="360" loading="lazy" alt="RERA QR code for this project">` : ""}<p class="pa"><a class="btn" href="${url(p)}">View details</a><a href="#enquire" data-about="${esc(`${p.name}, ${p.place}`)}">Enquire</a></p></li>`)
+	.map((p) => `<li><a href="${url(p)}" tabindex="-1" aria-hidden="true"><img src="${M}${p.img}.webp" width="1200" height="675" loading="lazy" alt=""></a><h3><a href="${url(p)}">${esc(p.name)}</a></h3><p class="st">${esc(p.place)}. ${esc(p.kind)}</p><p>${esc(p.line)}</p><p class="st">${p.upcoming ? "Upcoming. " : ""}RERA: ${esc(p.rera)}</p>${p.qr ? `<img class="qr" src="${M}${p.qr}.png" width="360" height="360" loading="lazy" alt="RERA QR code for this project">` : ""}<p class="pa"><a class="btn" href="${url(p)}">View details</a>${p.upcoming ? "" : `<a href="#enquire" data-about="${esc(`${p.name}, ${p.place}`)}">Enquire</a>`}</p></li>`)
 	.join("");
 const ups = upcoming
 	.map((u) => `<li><img src="${M}${u.img}.webp" width="1200" height="675" loading="lazy" alt="Representative image"><h3>${esc(u.name)}</h3><p class="st">${esc(u.place)}. Upcoming. Licence received, RERA awaited</p>${list(u.points)}</li>`)

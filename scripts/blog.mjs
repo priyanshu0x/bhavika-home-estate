@@ -8,6 +8,20 @@ const DATE = { iso: "2026-11-29", text: "29 November 2026" };
 // body: [heading, ...paragraphs]. A paragraph that is an array becomes a list.
 const articles = [
 	{
+		slug: "how-to-calculate-the-value-of-a-plot",
+		img: "a-plots",
+		alt: "Laid-out plots and roads seen from above",
+		posters: ["insight-plot-value"],
+		title: "How to calculate the value of a plot",
+		intro: "A simple way to estimate what a plot is worth, with our valuation of Antriksh Central Greens in Sector 22, Rewari.",
+		body: [
+			["The formula", "Plot value = base rate × area × (1 + premium for location and other advantages).", "The base rate is what similar plots nearby sell for. The premium reflects what makes this plot better or worse than the average."],
+			["What changes the premium", ["Location within the sector", "Connectivity and infrastructure", "Development around the site", "The builder's reputation", "Demand and expected growth", "Amenities and green space"], "Better location usually means a higher value. A poor approach road, a power line or a drain next to the plot can mean a discount."],
+			["Our valuation of Antriksh Central Greens", "For plots in Antriksh Central Greens, Sector 22, Rewari, we take a market base rate of ₹70,000 to ₹75,000 per sq yd. We add about 15% for the location in a well-inhabited sector, the developer, and connectivity to NH-71 and NH-8.", "That gives our estimate of ₹80,500 to ₹86,250 per sq yd.", "This is Bhavika Home Estate's own estimate, not the developer's price and not a promise. The project is awaiting RERA registration, and no booking is being taken until it is registered."],
+			["Use it yourself", "Find recent sale prices of similar plots in the same sector, not asking prices. Decide on a premium or discount for the specific plot, and multiply. If the asking price is far above your figure, ask why."],
+		],
+	},
+	{
 		slug: "why-rewari-real-estate",
 		posters: ["insight-rewari"],
 		img: "a-rewari",
